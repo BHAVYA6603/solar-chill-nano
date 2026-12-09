@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Chill Nano — IoT Cold Storage Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Solar Chill Nano</h1>
+      <p>AI-Optimized, Battery-Free Cold Storage for Rural MSMEs</p>
+    </div>
+    <div class="controls">
+      <label for="preset-select">Commodity Preset:</label>
+      <select id="preset-select"></select>
+      <button id="sim-btn" class="btn-primary">Run 24h AI Simulation</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <article class="card">
+        <span class="label">Chamber Temp (DS18B20)</span>
+        <strong id="kpi-temp">-- °C</strong>
+        <small id="kpi-band">Target: --</small>
+      </article>
+      <article class="card">
+        <span class="label">Chamber Humidity (DHT22)</span>
+        <strong id="kpi-humidity">-- %</strong>
+        <small id="kpi-hum-band">Target: --</small>
+      </article>
+      <article class="card">
+        <span class="label">PCM Thermal Reserve</span>
+        <strong id="kpi-pcm">-- %</strong>
+        <small id="kpi-pcm-temp">PCM Core: -- °C</small>
+      </article>
+      <article class="card">
+        <span class="label">Solar PV Output (MPPT)</span>
+        <strong id="kpi-solar">-- W</strong>
+        <small id="kpi-vc">-- V / -- A</small>
+      </article>
+      <article class="card">
+        <span class="label">AI Energy Mode</span>
+        <strong id="kpi-mode" class="mode-badge">--</strong>
+        <small id="kpi-duty">Comp: --% | Fan: --%</small>
+      </article>
+      <article class="card">
+        <span class="label">Predictive Maintenance</span>
+        <strong id="kpi-alert">--</strong>
+        <small id="kpi-crates">Shared Crates: --</small>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>24-Hour Battery-Free Cooling &amp; PCM Thermal Profile</h2>
+        <div id="sim-comparison" class="comparison-pill">Run simulation to compare AI vs Fixed-Cycle</div>
+      </div>
+      <canvas id="telemetry-chart" width="960" height="280"></canvas>
+      <div class="legend">
+        <span><i class="dot dot-temp"></i> Chamber Temp (°C)</span>
+        <span><i class="dot dot-pcm"></i> PCM Thermal Reserve (% / 10)</span>
+        <span><i class="dot dot-solar"></i> Solar PV Power (W / 20)</span>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <article class="panel">
+        <h2>Community Pay-Per-Use Crate Booking (FPO / SHG)</h2>
+        <form id="booking-form" class="booking-form">
+          <input id="b-name" type="text" placeholder="Farmer / SHG / MSME Name" required />
+          <select id="b-group">
+            <option value="Smallholder Farmer">Smallholder Farmer</option>
+            <option value="Women SHG">Women SHG</option>
+            <option value="FPO Member">FPO Member</option>
+            <option value="Dairy Center">Dairy Center</option>
+            <option value="Fisheries">Fisheries</option>
+          </select>
+          <input id="b-commodity" type="text" placeholder="Produce (e.g., Tomatoes, Milk)" required />
+          <input id="b-crates" type="number" min="1" max="50" value="4" required />
+          <button type="submit" class="btn-primary">Add Crate Booking</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>Active Community Storage Ledger</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Beneficiary</th>
+              <th>Group</th>
+              <th>Commodity</th>
+              <th>Crates</th>
+              <th>Fee (INR)</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-body"></tbody>
+        </table>
+      </article>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
